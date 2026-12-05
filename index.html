@@ -68,6 +68,23 @@ function toggleLanguage(){const m={
 "الأمان يبدأ من المكان الصحيح":"Security starts in the right place","أين تُخزَّن البيانات الحساسة؟":"Where is sensitive data stored?","تُحفظ على الخادم وقاعدة البيانات المحمية بصلاحيات محدودة. لا تضع كلمات المرور أو المفاتيح السرية في كود الواجهة الأمامية، لأن المستخدم يستطيع فحص ملفات المتصفح.":"Sensitive data belongs on a protected server and database with limited permissions. Do not put passwords or secret keys in frontend code, because browser files can be inspected.",
 "كلمات المرور تحفظ كتجزئة آمنة، لا كنص واضح.":"Passwords are stored as secure hashes, not plain text.","مفاتيح API وكلمات سر قاعدة البيانات تحفظ على الخادم.":"API keys and database passwords stay on the server.","HTTPS يحمي البيانات أثناء انتقالها بين المتصفح والخادم.":"HTTPS protects data while it travels between browser and server.","HTTPS مهم، لكنه لا يغني عن حماية الخادم وقاعدة البيانات.":"HTTPS is important, but it does not replace server and database security.",
 "إعداد: عمر محمد عمر · تنفيذ: المهندس عبدالرحمن وائل أحمد":"Prepared for: Omar Mohamed Omar · Built by Engineer Abdelrahman Wael Ahmed"
+,"الجزء الذي يراه المستخدم ويتفاعل معه. تستخدم HTML لبناء المحتوى، وCSS لتنسيقه، وJavaScript لإضافة التفاعل.":"The part users see and interact with. HTML builds content, CSS styles it, and JavaScript adds interaction.",
+"تستقبل الطلبات، تتحقق من البيانات والصلاحيات، تنفّذ قواعد العمل، وتتواصل مع قاعدة البيانات.":"Receives requests, validates data and permissions, applies business rules, and communicates with the database.",
+"تنظّم البيانات وتحفظها ليسترجعها التطبيق، مثل الحسابات والمنتجات والطلبات.":"Organizes and stores data for the application to retrieve, such as accounts, products, and orders.",
+"المتصفح ⇄ الخادم ⇄ قاعدة البيانات":"Browser ⇄ Server ⇄ Database",
+"المستخدم يكتب بياناته في النموذج.":"The user enters information in the form.",
+"المتصفح يرسل الطلب عبر HTTPS.":"The browser sends the request over HTTPS.",
+"الخادم يفحص البيانات ويقارن كلمة المرور بعد تجزئتها.":"The server validates the input and checks the hashed password.",
+"تُعاد نتيجة مناسبة للمتصفح دون كشف أسرار الحساب.":"A suitable response returns to the browser without exposing account secrets.",
+"HTTPS يحمي البيانات أثناء انتقالها، لكنه وحده لا يجعل الموقع آمنًا؛ يجب أيضًا حماية الخادم وقاعدة البيانات.":"HTTPS protects data in transit, but does not secure a site by itself; the server and database must also be protected.",
+"المشروع التاسع · الهيكلية ثلاثية الطبقات لتطبيق الويب":"Project 9 · Three-Tier Web Application",
+"المشروع التاسع":"Project 9",
+"طالب ١":"Student 1","طبقة":"Layer","المتصفح":"Browser","الخادم":"Server","قاعدة البيانات":"Database",
+"الواجهة الأمامية · Front-End":"Front-End","الواجهة الخلفية · Back-End":"Back-End","قاعدة البيانات · Database":"Database",
+"HTML":"HTML","CSS":"CSS","JavaScript":"JavaScript","الخادم":"Server","API":"API","التحقق":"Validation","جداول":"Tables","استعلامات":"Queries","نسخ احتياطي":"Backups",
+"المستخدم يكتب بياناته ← يرسلها المتصفح عبر HTTPS ← يتحقق الخادم من كلمة المرور المجزّأة ← تعود النتيجة إلى المتصفح.":"The user enters credentials → the browser sends them over HTTPS → the server checks the password hash → the result returns to the browser.",
+"تُخزَّن كتجزئة آمنة باستخدام خوارزمية مخصصة لكلمات المرور، لا كنص واضح.":"Store passwords as secure hashes using a password hashing algorithm, never as plain text.",
+"تحفظ في إعدادات سرية على الخادم، لا في كود المتصفح.":"Keep them in secure server-side settings, not browser code."
 };const back=document.documentElement.lang==="en";const dict=back?Object.fromEntries(Object.entries(m).map(([a,b])=>[b,a])):m;const walker=document.createTreeWalker(document.getElementById("root"),NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){const k=n.nodeValue.trim();if(dict[k])n.nodeValue=n.nodeValue.replace(k,dict[k]);}const e=document.documentElement;e.lang=e.lang==="ar"?"en":"ar";e.dir=e.lang==="ar"?"rtl":"ltr";document.querySelectorAll(".langbtn").forEach(b=>b.textContent=e.lang==="ar"?"English":"العربية");document.title=e.lang==="en"?"Data Journey | How Does a Web App Work?":"رحلة البيانات | كيف يعمل تطبيق الويب؟";}</script></body></html>
 
 
